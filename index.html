@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pedido para Hortifruti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --laranja: #f26617;
+    --laranja-forte: #d9510b;
+    --laranja-suave: #fdead9;
+    --tinta: #332215;
+    --cinza: #88796c;
+    --linha: #f3e3d4;
+    --papel: #fff9f4;
+    --branco: #ffffff;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--papel);
+    color: var(--tinta);
+    font: 15px/1.55 "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+  main {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 22px 16px 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 350px;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    main { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- topo laranja ---------- */
+  .topo {
+    background: linear-gradient(120deg, var(--laranja) 0%, var(--laranja-forte) 100%);
+    color: #fff;
+    padding: 22px 16px calc(18px + 26px);
+  }
+  .topo > div { max-width: 1060px; margin: 0 auto; }
+  h1 {
+    font-size: clamp(1.45rem, 3.2vw, 2rem);
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+    margin: 0 0 4px;
+  }
+  .sub {
+    color: #ffdec6;
+    font-size: 0.92rem;
+    max-width: 62ch;
+    margin: 0;
+  }
+
+  /* ---------- cartões ---------- */
+  section {
+    background: var(--branco);
+    border: 1px solid var(--linha);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 2px rgba(51, 34, 21, 0.04);
+  }
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 1.02rem;
+    font-weight: 800;
+    margin: 0 0 12px;
+  }
+  h2::before {
+    content: "";
+    width: 10px; height: 10px;
+    border-radius: 3px;
+    background: var(--laranja);
+    flex: none;
+  }
+  .chip {
+    margin-left: auto;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--laranja-forte);
+    background: var(--laranja-suave);
+    border-radius: 99px;
+    padding: 3px 11px;
+    white-space: nowrap;
+  }
+  .nova-tag {
+    display: inline-block;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    color: #fff;
+    background: var(--laranja);
+    border-radius: 4px;
+    padding: 1px 5px;
+    margin-left: 6px;
+    vertical-align: 1px;
+  }
+  .un-tag {
+    display: inline-block;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    color: var(--laranja-forte);
+    background: var(--laranja-suave);
+    border-radius: 4px;
+    padding: 1px 5px;
+    margin-left: 6px;
+    vertical-align: 1px;
+  }
+
+  label { display: block; font-weight: 600; font-size: 0.88rem; margin: 12px 0 4px; }
+  label:first-of-type { margin-top: 0; }
+  input[type="text"], textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--linha);
+    border-radius: 10px;
+    background: var(--papel);
+    color: var(--tinta);
+    font: inherit;
+  }
+  select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--linha);
+    border-radius: 10px;
+    background: var(--papel);
+    color: var(--tinta);
+    font: inherit;
+  }
+  input:focus, select:focus, textarea:focus { outline: 2.5px solid var(--laranja); outline-offset: 0; }
+  textarea { resize: vertical; min-height: 60px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } }
+
+  /* ---------- itens com stepper ---------- */
+  .produtos { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 4px 22px; }
+  .prod {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--linha);
+  }
+  .prod .nome { flex: 1; font-size: 0.9rem; font-weight: 500; }
+  .stepper { display: flex; align-items: center; gap: 5px; }
+  .stepper button {
+    width: 27px; height: 27px;
+    border: none; border-radius: 8px;
+    background: var(--laranja-suave);
+    color: var(--laranja-forte);
+    font: 700 1rem/1 "Archivo", sans-serif;
+    cursor: pointer;
+    display: grid; place-items: center;
+  }
+  .stepper button:hover { background: var(--laranja); color: #fff; }
+  .stepper input {
+    width: 52px; text-align: center;
+    border: 1.5px solid var(--linha);
+    border-radius: 8px;
+    background: var(--branco);
+    color: var(--tinta);
+    font: 700 0.95rem "Archivo", sans-serif;
+    padding: 5px 2px;
+  }
+  .stepper input:focus { outline: 2px solid var(--laranja); }
+  .stepper input::placeholder { color: var(--cinza); font-weight: 500; }
+  .stepper input::-webkit-outer-spin-button,
+  .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .stepper input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+
+  /* ---------- outros itens ---------- */
+  .outro-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+    align-items: center;
+  }
+  .outro-row input[type="text"] { flex: 1; min-width: 0; }
+  .outro-row .outro-un {
+    width: 74px;
+    flex: none;
+    padding: 9px 6px;
+    border: 1.5px solid var(--linha);
+    border-radius: 10px;
+    background: var(--papel);
+    color: var(--tinta);
+    font: inherit;
+    font-size: 0.85rem;
+  }
+  .outro-row .remover {
+    width: 30px; height: 30px;
+    border: none; border-radius: 8px;
+    background: transparent;
+    color: var(--cinza);
+    font-size: 1.05rem;
+    cursor: pointer;
+  }
+  .outro-row .remover:hover { color: #c22c0a; background: var(--laranja-suave); }
+  .btn-add {
+    margin-top: 4px;
+    border: 1.5px dashed var(--laranja);
+    background: transparent;
+    color: var(--laranja-forte);
+    font: 700 0.9rem "Archivo", sans-serif;
+    border-radius: 10px;
+    padding: 9px 16px;
+    cursor: pointer;
+  }
+  .btn-add:hover { background: var(--laranja-suave); }
+  .vazio { color: var(--cinza); font-size: 0.88rem; margin: 0 0 6px; }
+
+  /* ---------- prévia / comanda ---------- */
+  .comanda {
+    position: sticky;
+    top: 18px;
+    background: var(--branco);
+    border: 1px solid var(--linha);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(51, 34, 21, 0.06);
+  }
+  .comanda-head {
+    background: var(--laranja);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.88rem;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .comanda-head .tit { margin-left: auto; font-weight: 500; color: #ffdec6; font-size: 0.78rem; }
+  .preview {
+    font: 0.8rem/1.6 ui-monospace, Consolas, "Cascadia Mono", Menlo, monospace;
+    white-space: pre-wrap;
+    word-break: break-word;
+    padding: 14px 16px 18px;
+    margin: 0;
+    min-height: 140px;
+  }
+  .aviso {
+    margin: 0;
+    padding: 9px 16px 13px;
+    color: var(--cinza);
+    font-size: 0.78rem;
+  }
+
+  /* ---------- barra de ações ---------- */
+  .acoes {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    background: var(--branco);
+    border-top: 1px solid var(--linha);
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    z-index: 5;
+  }
+  button { font: inherit; border: none; cursor: pointer; }
+  .btn-principal {
+    background: var(--laranja);
+    color: #fff;
+    font-weight: 800;
+    font-size: 1rem;
+    border-radius: 12px;
+    padding: 12px 24px;
+    box-shadow: 0 3px 10px rgba(242, 102, 23, 0.35);
+  }
+  .btn-principal:hover { background: var(--laranja-forte); }
+  .btn-principal:active { transform: scale(0.98); }
+  .btn-principal[disabled] { opacity: 0.75; cursor: progress; }
+  .btn-principal.carregando::after {
+    content: "";
+    display: inline-block;
+    width: 13px; height: 13px;
+    margin-left: 9px;
+    vertical-align: -2px;
+    border: 2.5px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: girar 0.7s linear infinite;
+  }
+  @keyframes girar { to { transform: rotate(360deg); } }
+
+  .toast {
+    position: fixed;
+    bottom: 92px;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: var(--branco);
+    color: var(--tinta);
+    border: 1px solid var(--linha);
+    border-left: 5px solid #1d8a4e;
+    border-radius: 14px;
+    padding: 13px 20px 14px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    box-shadow: 0 10px 28px rgba(51, 34, 21, 0.22);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s;
+    max-width: min(92vw, 440px);
+    text-align: left;
+    z-index: 9;
+  }
+  .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast.erro { border-left-color: #c22c0a; }
+  .toast b { display: block; font-size: 0.98rem; font-weight: 800; margin-bottom: 3px; }
+  .toast span { display: block; color: var(--tinta); }
+  .toast .t-sub { color: var(--cinza); }
+  .erromsg label { color: #c22c0a; }
+  .erromsg input, .erromsg select, .erromsg textarea { border-color: #c22c0a; outline-color: #c22c0a; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div>
+    <h1>Pedido para Hortifruti</h1>
+    <p class="sub">Preencha os itens e envie — a mensagem pronta vai direto para a área de transferência (é só colar no WhatsApp) e o pedido vai direto para o controle administrativo.</p>
+  </div>
+</header>
+
+<main>
+  <div>
+    <section>
+      <h2>Pedido</h2>
+      <div class="grid2">
+        <div>
+          <label for="solicitante">Solicitante *</label>
+          <select id="solicitante" required>
+            <option value="">— escolha —</option>
+            <option>Euza</option>
+            <option>Rafael</option>
+            <option value="__outro__">Outro…</option>
+          </select>
+          <input id="solicitanteOutro" type="text" placeholder="Digite o nome" hidden style="margin-top:8px">
+        </div>
+        <div>
+          <label for="fornecedor">Fornecedor *</label>
+          <input id="fornecedor" type="text" placeholder="Digite o nome do fornecedor" autocomplete="off">
+        </div>
+      </div>
+      <label for="obs">Observações gerais</label>
+      <textarea id="obs" placeholder="Opcional"></textarea>
+    </section>
+
+    <section>
+      <h2>Itens do pedido <span class="chip" id="contador">0 itens</span></h2>
+      <div id="listaProdutos" class="produtos"></div>
+      <p class="aviso">Em branco ou 0 = não pedir. Quantidade livre — digite qualquer número (em KG pode usar decimal, ex.: 2,5). Itens novos adicionados em "Fora da lista" entram aqui automaticamente e ficam disponíveis sempre.</p>
+    </section>
+
+    <section>
+      <h2>Fora da lista</h2>
+      <p class="vazio" id="outrosVazio">Precisa de algo que não está na lista? Escreva o nome, escolha se é por KG ou unidade e a quantidade — depois de enviar, o item entra permanente na lista.</p>
+      <div id="listaOutros"></div>
+      <button class="btn-add" id="btnAddOutro" type="button">＋ Adicionar outro item</button>
+    </section>
+  </div>
+
+  <aside class="comanda">
+    <div class="comanda-head">🧾 Prévia da mensagem <span class="tit">o texto que será copiado</span></div>
+    <pre id="preview" class="preview">Preencha o pedido para ver a mensagem…</pre>
+  </aside>
+</main>
+
+<div class="acoes">
+  <button class="btn-principal" id="btnEnviar" type="button">Enviar pedido</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<iframe name="gform_target" id="gform_target" style="display:none"></iframe>
+
+<script>
+"use strict";
+
+// ============================================================
+//  CONFIGURAÇÃO RÁPIDA
+// ============================================================
+// URL do Web App do Apps Script (grava na planilha do Hortifruti)
+const WEBAPP_URL = "";
+// ============================================================
+
+// Lista fixa de itens do hortifruti.
+//   id   = código interno enviado para a planilha (não mexa sem alterar o .gs)
+//   nome = como aparece na lista e na mensagem
+//   un   = "KG" ou "UN" (unidade) — mude aqui se algum item for cobrado diferente
+const FIXOS = [
+  { id: "abacaxi",        nome: "Abacaxi",                          un: "UN" },
+  { id: "abobrinha",      nome: "Abobrinha",                        un: "KG" },
+  { id: "acelga",         nome: "Acelga",                           un: "UN" },
+  { id: "acerola",        nome: "Acerola",                          un: "KG" },
+  { id: "agriao",         nome: "Agrião",                           un: "UN" },
+  { id: "alecrim",        nome: "Alecrim",                          un: "UN" },
+  { id: "alface",         nome: "Alface",                           un: "UN" },
+  { id: "alho",           nome: "Alho",                             un: "KG" },
+  { id: "almeirao",       nome: "Almeirão",                         un: "UN" },
+  { id: "escarola",       nome: "Escarola",                         un: "UN" },
+  { id: "banana",         nome: "Banana",                           un: "KG" },
+  { id: "batata_doce",    nome: "Batata Doce",                      un: "KG" },
+  { id: "batata_inglesa", nome: "Batata Inglesa",                   un: "KG" },
+  { id: "berinjela",      nome: "Berinjela",                        un: "KG" },
+  { id: "beterraba",      nome: "Beterraba",                        un: "KG" },
+  { id: "brocolis",       nome: "Brócolis",                         un: "UN" },
+  { id: "broto_feijao",   nome: "Broto de feijão (moyashi)",        un: "UN" },
+  { id: "caju",           nome: "Caju",                             un: "UN" },
+  { id: "cebola",         nome: "Cebola",                           un: "KG" },
+  { id: "cebolinha",      nome: "Cebolinha",                        un: "UN" },
+  { id: "cenoura",        nome: "Cenoura",                          un: "KG" },
+  { id: "cheiro_verde",   nome: "Cheiro-verde",                     un: "UN" },
+  { id: "chuchu",         nome: "Chuchu",                           un: "KG" },
+  { id: "coentro",        nome: "Coentro",                          un: "UN" },
+  { id: "cogumelo",       nome: "Cogumelo (Champignon / Shimeji)",  un: "KG" },
+  { id: "couve_manteiga", nome: "Couve Manteiga",                   un: "UN" },
+  { id: "couve_flor",     nome: "Couve-flor",                       un: "UN" },
+  { id: "gengibre",       nome: "Gengibre",                         un: "KG" },
+  { id: "goiaba",         nome: "Goiaba",                           un: "KG" },
+  { id: "hortela",        nome: "Hortelã",                          un: "UN" },
+  { id: "inhame_cara",    nome: "Inhame / Cará",                    un: "KG" },
+  { id: "laranja",        nome: "Laranja (pera / lima)",            un: "KG" },
+  { id: "limao",          nome: "Limão",                            un: "KG" },
+  { id: "maca",           nome: "Maçã",                             un: "KG" },
+  { id: "mamao",          nome: "Mamão (Formosa / Papaia)",         un: "KG" },
+  { id: "mandioca",       nome: "Mandioca / Aipim",                 un: "KG" },
+  { id: "mandioquinha",   nome: "Mandioquinha (batata-baroa)",      un: "KG" },
+  { id: "manga",          nome: "Manga",                            un: "KG" },
+  { id: "manjericao",     nome: "Manjericão",                       un: "UN" },
+  { id: "maracuja",       nome: "Maracujá",                         un: "KG" },
+  { id: "melancia",       nome: "Melancia",                         un: "KG" },
+  { id: "melao",          nome: "Melão",                            un: "KG" },
+  { id: "milho_verde",    nome: "Milho verde (espiga / debulhado)", un: "UN" },
+  { id: "morango",        nome: "Morango",                          un: "KG" },
+  { id: "palmito",        nome: "Palmito",                          un: "KG" },
+  { id: "pepino",         nome: "Pepino",                           un: "KG" },
+  { id: "pera",           nome: "Pera",                             un: "KG" },
+  { id: "pimenta",        nome: "Pimenta dedo-de-moça / Pimenta-de-cheiro", un: "KG" },
+  { id: "pimentao",       nome: "Pimentão",                         un: "KG" },
+  { id: "quiabo",         nome: "Quiabo",                           un: "KG" },
+  { id: "rabanete",       nome: "Rabanete",                         un: "UN" },
+  { id: "repolho_branco", nome: "Repolho branco",                   un: "UN" },
+  { id: "repolho_roxo",   nome: "Repolho roxo",                     un: "UN" },
+  { id: "rucula",         nome: "Rúcula",                           un: "UN" },
+  { id: "salsinha",       nome: "Salsinha",                         un: "UN" },
+  { id: "tomate",         nome: "Tomate",                           un: "KG" },
+  { id: "tomilho",        nome: "Tomilho",                          un: "UN" },
+  { id: "uva",            nome: "Uva",                              un: "KG" },
+  { id: "vagem",          nome: "Vagem",                            un: "KG" }
+];
+const OUTRO = "__outro__";
+const MAX_OUTROS = 20;
+
+const $ = (s) => document.querySelector(s);
+
+// ============================================================
+//  ITENS EXTRAS (permanentes, vindos das colunas da planilha)
+// ============================================================
+let extras = [];   // { nome, un }
+
+function chaveExtra(nome) { return "extra-" + nome.trim().toLowerCase().replace(/\s+/g, "-"); }
+function cacheKey() { return "hortifruti_extras_v1"; }
+function salvarCache(lista) {
+  try { localStorage.setItem(cacheKey(), JSON.stringify(lista)); } catch (e) {}
+}
+function lerCache() {
+  try {
+    const v = JSON.parse(localStorage.getItem(cacheKey()));
+    return Array.isArray(v) ? v : [];
+  } catch (e) { return []; }
+}
+
+// o .gs devolve o cabeçalho inteiro, ex.: "Batata (KG)" — separa nome e unidade
+function separarHeader(nome) {
+  const m = String(nome).trim().match(/^(.*)\((KG|UN)\)\s*$/i);
+  if (m) return { nome: m[1].trim(), un: m[2].toUpperCase() };
+  return { nome: String(nome).trim(), un: "KG" };
+}
+
+async function carregarExtras() {
+  try {
+    const r = await fetch(WEBAPP_URL, { method: "GET", redirect: "follow" });
+    const j = await r.json();
+    if (j.ok && Array.isArray(j.extras)) {
+      const p = j.extras.map(separarHeader).filter(x => x.nome);
+      extras = p.filter(x => !FIXOS.some(f => f.nome.toLowerCase() === x.nome.toLowerCase()));
+    }
+  } catch (e) {
+    extras = lerCache();
+  }
+  salvarCache(extras);
+  renderLista();
+  atualizarTudo();
+}
+
+// ---------- monta a lista: extras (novos) primeiro, depois os fixos ----------
+function renderLista() {
+  const cont = $("#listaProdutos");
+  const valoresAnteriores = {};
+  cont.querySelectorAll("input").forEach(inp => {
+    if (inp.value !== "") valoresAnteriores[inp.id] = inp.value;
+  });
+
+  cont.innerHTML = "";
+  const jaFixos = {};
+  FIXOS.forEach(f => { jaFixos[f.nome.toLowerCase()] = true; });
+  const linha = [];
+  extras.forEach(x => {
+    if (!jaFixos[x.nome.toLowerCase()]) {
+      linha.push({ id: chaveExtra(x.nome), nome: x.nome, un: x.un, extra: true });
+    }
+  });
+  FIXOS.forEach(f => linha.push({ id: f.id, nome: f.nome, un: f.un, extra: false }));
+
+  // --- ordem alfabética ---
+  const collator = new Intl.Collator("pt-BR", { sensitivity: "base", numeric: true });
+  const chaveOrdem = (s) => String(s).replace(/^[^\p{L}]+/u, "").trim();
+  linha.sort((a, b) => collator.compare(chaveOrdem(a.nome), chaveOrdem(b.nome)));
+
+  linha.forEach(item => {
+    const div = document.createElement("div");
+    div.className = "prod";
+    const tag = (item.extra ? '<span class="nova-tag">NOVO</span>' : "") +
+                '<span class="un-tag">' + esc(item.un) + '</span>';
+    div.innerHTML =
+      '<span class="nome">' + esc(item.nome) + tag + '</span>' +
+      '<span class="stepper">' +
+        '<button type="button" class="menos" aria-label="menos">−</button>' +
+        '<input id="' + esc(item.id) + '" type="number" min="0" step="any" placeholder="—" inputmode="decimal" data-extra="' + (item.extra ? esc(item.nome) : "") + '" data-extra-un="' + (item.extra ? esc(item.un) : "") + '">' +
+        '<button type="button" class="mais" aria-label="mais">+</button>' +
+      '</span>';
+    cont.appendChild(div);
+  });
+
+  // restaura o que a pessoa já tinha digitado
+  cont.querySelectorAll("input").forEach(inp => {
+    if (valoresAnteriores[inp.id] !== undefined) inp.value = valoresAnteriores[inp.id];
+  });
+}
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+}
+
+// montagem inicial (fixos + extras do cache) e busca na planilha em seguida
+renderLista();
+carregarExtras();
+
+// ---------- steppers (sem limite) ----------
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest(".stepper button");
+  if (!btn) return;
+  const inp = btn.parentElement.querySelector("input");
+  const atual = inp.value === "" ? 0 : (Number(inp.value) || 0);
+  let novo = btn.classList.contains("mais") ? atual + 1 : atual - 1;
+  if (novo < 0) novo = 0;
+  inp.value = novo === 0 ? "" : String(novo);
+  inp.dispatchEvent(new Event("input", { bubbles: true }));
+});
+
+// aceita qualquer número (inclui decimais para KG) — só barra negativos
+document.addEventListener("input", (e) => {
+  const t = e.target;
+  if (t && t.matches && t.matches(".stepper input")) {
+    const v = String(t.value).trim();
+    if (v !== "") {
+      const n = Number(v);
+      if (isNaN(n) || n < 0) t.value = "";
+    }
+  }
+  atualizarTudo();
+});
+document.addEventListener("change", atualizarTudo);
+
+// ---------- campo "Outro…" do solicitante ----------
+$("#solicitante").addEventListener("change", (e) => {
+  const outro = e.target.value === OUTRO;
+  const inp = $("#solicitanteOutro");
+  inp.hidden = !outro;
+  if (outro) inp.focus();
+});
+
+// ---------- itens "Fora da lista" (nome + KG/UN + quantidade) ----------
+function addOutro(nome, un, qtd) {
+  const div = document.createElement("div");
+  div.className = "outro-row";
+  div.innerHTML =
+    '<input type="text" class="outro-nome" placeholder="O que é?" value="' + esc(nome || "") + '">' +
+    '<select class="outro-un" aria-label="unidade">' +
+      '<option value="KG"' + (un === "KG" ? " selected" : "") + '>KG</option>' +
+      '<option value="UN"' + (un === "UN" ? " selected" : "") + '>UN</option>' +
+    '</select>' +
+    '<span class="stepper">' +
+      '<button type="button" class="menos" aria-label="menos">−</button>' +
+      '<input class="outro-qtd" type="number" min="0" step="any" placeholder="Qtd" inputmode="decimal" value="' + esc(qtd || "") + '">' +
+      '<button type="button" class="mais" aria-label="mais">+</button>' +
+    '</span>' +
+    '<button type="button" class="remover" aria-label="remover">✕</button>';
+  div.querySelector(".remover").addEventListener("click", () => {
+    div.remove();
+    atualizarTudo();
+  });
+  $("#listaOutros").appendChild(div);
+  atualizarTudo();
+}
+$("#btnAddOutro").addEventListener("click", () => {
+  const rows = document.querySelectorAll(".outro-row");
+  if (rows.length >= MAX_OUTROS) { toast("⚠️ Máximo de " + MAX_OUTROS + " itens fora da lista por pedido", true); return; }
+  addOutro();
+  const novas = document.querySelectorAll(".outro-row");
+  novas[novas.length - 1].querySelector(".outro-nome").focus();
+});
+
+// ---------- data + hora automáticas (dd/mm/aaaa hh:mm:ss) ----------
+function dataHora() {
+  const d = new Date();
+  const p2 = (n) => String(n).padStart(2, "0");
+  return p2(d.getDate()) + "/" + p2(d.getMonth() + 1) + "/" + d.getFullYear() +
+      " " + p2(d.getHours()) + ":" + p2(d.getMinutes()) + ":" + p2(d.getSeconds());
+}
+
+// ---------- coleta ----------
+function coletar() {
+  const sol = $("#solicitante").value === OUTRO ? ($("#solicitanteOutro").value.trim() || "(outro)") : $("#solicitante").value;
+  const forn = $("#fornecedor").value.trim();
+  const dataBr = dataHora();
+
+  // itens da lista fixa
+  const itens = [];
+  FIXOS.forEach(f => {
+    const el = document.getElementById(f.id);
+    const num = el && el.value !== "" ? String(el.value).trim() : "";
+    if (num && Number(num) > 0) {
+      itens.push({ id: f.id, nome: f.nome, qtd: Number(num), un: f.un });
+    }
+  });
+
+  // itens extras (permanentes, da planilha)
+  const itensExtra = [];
+  document.querySelectorAll("#listaProdutos input[data-extra]").forEach(inp => {
+    const nome = inp.dataset.extra;
+    const num = inp.value !== "" ? String(inp.value).trim() : "";
+    if (nome && num && Number(num) > 0) {
+      itensExtra.push({ nome: nome, qtd: Number(num), un: inp.dataset.extraUn || "KG" });
+    }
+  });
+
+  // itens avulsos digitados agora
+  const outros = [];
+  document.querySelectorAll(".outro-row").forEach(row => {
+    const nome = row.querySelector(".outro-nome").value.trim();
+    const un = row.querySelector(".outro-un").value;
+    const qtd = row.querySelector(".outro-qtd").value;
+    if (nome && qtd && Number(qtd) > 0) {
+      outros.push({ nome: nome, un: un, qtd: Number(qtd) });
+    }
+  });
+
+  return { sol, forn, dataBr, itens, itensExtra, outros, obs: $("#obs").value.trim() };
+}
+
+// ---------- contagem ----------
+function contarItens(d) {
+  return d.itens.length + d.itensExtra.length + d.outros.length;
+}
+
+// 2.5 → "2,5"; 3 → "3"
+function fmtNum(n) {
+  return String(n).includes(".") ? String(n).replace(".", ",") : String(n);
+}
+function sufixo(un, qtd) {
+  return un === "KG" ? "kg" : (fmtNum(qtd) === "1" ? "un" : "un");
+}
+
+function atualizarTudo() {
+  const d = coletar();
+  const n = contarItens(d);
+  const chip = $("#contador");
+  chip.textContent = n + (n === 1 ? " item" : " itens");
+  $("#outrosVazio").style.display = document.querySelectorAll(".outro-row").length ? "none" : "";
+  $("#preview").textContent = (!d.sol || d.sol === "(outro)" || !d.forn)
+    ? "Preencha o pedido para ver a mensagem…"
+    : montarMensagem(d);
+}
+
+// ---------- monta o texto padronizado ----------
+function montarMensagem(d) {
+  const L = [];
+  L.push("*Novo pedido - Hortifruti*");
+  L.push("==============================");
+  L.push("\u{1F5D3}\uFE0F *Data do Pedido:* " + d.dataBr);
+  L.push("\u{1F464} *Solicitante:* " + d.sol);
+  L.push("\u{1F3EA} *Fornecedor:* " + d.forn);
+  L.push("");
+  L.push("\u{1F6D2} *ITENS DO PEDIDO:*");
+  if (contarItens(d) === 0) {
+    L.push("  — nenhum item informado —");
+  } else {
+    d.itens.concat(d.itensExtra, d.outros).forEach(i =>
+      L.push("  \u2022 " + i.nome + ": " + fmtNum(i.qtd) + " " + (i.un === "KG" ? "kg" : "un")));
+  }
+  if (d.obs) {
+    L.push("");
+    L.push("\u{1F4DD} *Observações:* " + d.obs);
+  }
+  return L.join("\n");
+}
+
+// ---------- validação ----------
+function validar(d) {
+  const erros = [];
+  if (!$("#solicitante").value) erros.push("Solicitante");
+  if (!d.forn) erros.push("Fornecedor");
+  if (erros.length) { toast("⚠️ Preencha: " + erros.join(", "), true); return false; }
+  if (d.sol === "(outro)") { toast("⚠️ Digite o nome do solicitante", true); return false; }
+  let incompletos = 0;
+  document.querySelectorAll(".outro-row").forEach(linha => {
+    const nome = linha.querySelector(".outro-nome").value.trim();
+    const qtd = linha.querySelector(".outro-qtd").value;
+    if (!nome || !qtd || !(Number(qtd) > 0)) incompletos++;
+  });
+  if (incompletos > 0) { toast("⚠️ Complete os itens fora da lista (nome, unidade e quantidade) ou remova a linha", true); return false; }
+  if (contarItens(d) === 0) { toast("⚠️ Adicione pelo menos 1 item", true); return false; }
+  return true;
+}
+
+// ---------- copiar para a área de transferência ----------
+async function copiar(texto) {
+  try {
+    await navigator.clipboard.writeText(texto);
+    return true;
+  } catch (e) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = texto;
+      ta.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      return ok;
+    } catch (e2) {
+      return false;
+    }
+  }
+}
+
+// ---------- envio para o Apps Script Web App (planilha) ----------
+async function enviarForm(d) {
+  if (!WEBAPP_URL || WEBAPP_URL.indexOf("https://") !== 0) {
+    return { ok: false, msg: "Web App não configurado" };
+  }
+  const dados = new URLSearchParams();
+  dados.append("sol", d.sol);
+  dados.append("data", d.dataBr);
+  dados.append("forn", d.forn);
+  dados.append("obs", d.obs || "");
+  for (const it of d.itens) {
+    dados.append("q_" + it.id, String(it.qtd));
+  }
+  // extras e avulsos entram pelo mesmo caminho (coluna criada/reusada pelo script)
+  const todosExtra = d.itensExtra.concat(d.outros);
+  todosExtra.forEach((o, i) => {
+    dados.append("outroNome" + (i + 1), o.nome);
+    dados.append("outroUn" + (i + 1), o.un);
+    dados.append("outroQtd" + (i + 1), String(o.qtd));
+  });
+  try {
+    // GET com query na URL: os dados sobrevivem ao redirect do Google
+    const r = await fetch(WEBAPP_URL + "?" + dados.toString(), {
+      method: "GET",
+      redirect: "follow"
+    });
+    const j = await r.json();
+    return j.ok ? { ok: true } : { ok: false, msg: j.erro || "erro na planilha" };
+  } catch (e) {
+    // fallback: envio por formulário GET em iframe (funciona mesmo com CORS)
+    await enviarIframe(WEBAPP_URL, dados);
+    return { ok: true, msg: "enviado por caminho alternativo" };
+  }
+}
+
+function enviarIframe(url, dados) {
+  return new Promise((resolve) => {
+    const f = document.createElement("form");
+    f.method = "GET";
+    f.action = url;
+    f.target = "gform_target";
+    for (const [k, v] of dados.entries()) {
+      const i = document.createElement("input");
+      i.type = "hidden"; i.name = k; i.value = v;
+      f.appendChild(i);
+    }
+    document.body.appendChild(f);
+    f.submit();
+    f.remove();
+    setTimeout(resolve, 1500);
+  });
+}
+
+// ---------- toast ----------
+let toastTimer;
+function toast(msg, erro) {
+  const t = $("#toast");
+  t.innerHTML = msg;
+  t.classList.toggle("erro", !!erro);
+  t.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("on"), erro ? 4200 : 4500);
+}
+
+// ---------- botão ENVIAR (com loading) ---
+$("#btnEnviar").addEventListener("click", async () => {
+  const d = coletar();
+  if (!validar(d)) return;
+  const btn = $("#btnEnviar");
+  const rotulo = btn.textContent;
+  btn.disabled = true;
+  btn.classList.add("carregando");
+  btn.textContent = "Enviando…";
+  try {
+    const msg = montarMensagem(d);
+    const copiado = await copiar(msg);
+    const envio = await enviarForm(d);
+    toast(
+      "<b>✅ Pedido enviado!</b>" +
+      (copiado
+        ? "<span>📋 Mensagem copiada — é só colar no WhatsApp (Ctrl+V)</span>"
+        : "<span>⚠️ Não consegui copiar: selecione o texto na Prévia e copie manualmente</span>") +
+      (envio.ok
+        ? "<span>🗂 Gravado na planilha do controle</span>"
+        : "<span>⚠️ Planilha: " + esc(envio.msg || "falhou") + "</span>"),
+      !copiado || !envio.ok
+    );
+    if (envio.ok) {
+      limparItens();
+      carregarExtras();   // itens novos acabaram de virar colunas permanentes
+    }
+  } finally {
+    btn.disabled = false;
+    btn.classList.remove("carregando");
+    btn.textContent = rotulo;
+  }
+});
+
+function limparItens() {
+  document.querySelectorAll("#listaProdutos input").forEach(el => el.value = "");
+  document.querySelectorAll(".outro-row").forEach(r => r.remove());
+  $("#obs").value = "";
+}
+
+atualizarTudo();
+</script>
+</body>
+</html>
